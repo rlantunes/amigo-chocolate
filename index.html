@@ -12,6 +12,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0d2e1f;--bg2:#123c29;--card:#17462f;--ink:#fffaf0;--mute:#cfe3d4;--gold:#e3b04b;--red:#d62839;--line:#2e6b4c}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fredoka,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:600}
 h2{font-size:26px}p{margin:.3em 0 .8em}
@@ -263,6 +264,7 @@ async function participant(slug){
   $('pick').hidden=false;
 }
 
+addEventListener("hashchange",()=>location.reload());
 const h=location.hash.slice(1);
 const m=h.match(/^org-([a-z0-9]+)-([a-f0-9]+)$/);
 if(m)admin(m[1],m[2]);else if(/^[a-z0-9]{6,}$/.test(h))participant(h);else create();
