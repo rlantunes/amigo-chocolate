@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Chocolate de Natal · Avivamento</title>
+<meta property="og:title" content="🍫 Amigo Chocolate de Natal">
+<meta property="og:description" content="Toque no seu nome e descubra quem você tirou!">
+<meta property="og:image" content="https://rlantunes.github.io/amigo-chocolate/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2e1f;--bg2:#123c29;--card:#17462f;--ink:#fffaf0;--mute:#cfe3d4;--gold:#e3b04b;--red:#d62839;--line:#2e6b4c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:600}
+h2{font-size:26px}p{margin:.3em 0 .8em}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+button,.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--gold);color:#2a1a05;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.red,.btn.red{background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,textarea,select{font:16px Inter,sans-serif;width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.hero{background:linear-gradient(160deg,#a3162a,#6e0d1a);padding:26px 0;border-bottom:8px solid;border-image:linear-gradient(90deg,#1f8a4c 0 33%,#fffaf0 33% 66%,#e3b04b 66%) 1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.hero h1{font-size:clamp(32px,6vw,50px)}.hero h1 span{color:var(--gold)}
+.church{font-weight:600;font-size:14px;color:#ffe6a8;margin:0 0 6px}
+.logo{width:100%;max-width:300px;height:auto;justify-self:center;background:#fff;border-radius:20px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr;text-align:center}.logo{max-width:200px;order:-1}}
+section{padding:24px 0}
+.card{background:var(--card);border-radius:18px;padding:20px;margin-bottom:18px}
+.small{font-size:13px;color:var(--mute)}
+.msg{padding:10px 14px;border-radius:10px;margin-top:10px;font-weight:600}
+.msg.err{background:#5c1a24;color:#ffd0d8}.msg.ok{background:#1f5a34;color:#dff5c8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="church">Avivamento Chiesa Evangelica · Natal 🎄</p>
+      <h1 id="titulo">Sorteio <span>Amigo Chocolate</span></h1>
+      <p id="sub">Coloque os nomes, sorteie e mande um único link no grupo. Sorteio 100% secreto.</p>
+    </div>
+    <img class="logo" src="logo.jpg" alt="Avivamento Chiesa Evangelica Italia" width="600" height="476">
+  </div>
+</header>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}.row>button{flex:0 0 auto}
+.rest{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rest button{padding:6px 12px;min-height:38px;font-size:14px}
+.linkbox{word-break:break-all;background:var(--bg);border:2px dashed var(--gold);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<main class="wrap">
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 150px}.row>button{flex:0 0 auto}
+.rest,.st{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rest button,.st button{padding:6px 12px;min-height:38px;font-size:14px}
+.linkbox{word-break:break-all;background:var(--bg);border:2px dashed var(--gold);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.ok{color:#9be3b0;font-weight:600}.no{color:var(--mute)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.names button{background:var(--bg2);color:var(--ink);border:2px solid var(--line);font-size:17px;min-height:58px;flex-direction:column;gap:0}
+.names button small{font-size:12px;color:var(--gold);font-weight:400}
+.names button:hover{border-color:var(--gold)}
+.pin{font-size:28px;letter-spacing:.4em;text-align:center;max-width:220px}
+.reveal{background:var(--gold);color:#2a1a05;border-radius:20px;padding:28px 22px;text-align:center}
+.reveal .who{font:600 clamp(38px,9vw,60px)/1.05 Fredoka,sans-serif;color:#7a0d1b;margin:8px 0 14px}
+.reveal dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:start;max-width:380px;margin:12px auto 0}
+.reveal dt{font-weight:600}.reveal dd{margin:0}
+.pop{animation:pop .5s ease}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.loading{text-align:center;padding:30px;color:var(--mute)}
+</style>
+
+<section id="org" hidden>
+  <div class="card">
+    <h2>1. O evento</h2>
+    <div class="grid2">
+      <div><label for="evNome">Nome</label><input id="evNome" value="Amigo Chocolate de Natal"></div>
+      <div><label for="evValor">Valor máximo</label><input id="evValor" placeholder="ex.: € 10"></div>
+      <div><label for="evData">Data da troca</label><input id="evData" placeholder="ex.: 24/12 depois do culto"></div>
+      <div><label for="evObs">Observação</label><input id="evObs" placeholder="ex.: embrulhar com o nome"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2. Participantes</h2>
+    <label for="nomes">Um nome por linha</label>
+    <textarea id="nomes" rows="8" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego"></textarea>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="card">
+    <h2>3. Restrições <span class="small">(opcional)</span></h2>
+    <p class="small">Ex.: marido e esposa não tiram um ao outro.</p>
+    <div class="row">
+      <div><label for="rA">Pessoa</label><select id="rA"></select></div>
+      <div><label for="rB">não pode tirar</label><select id="rB"></select></div>
+      <button id="addR" class="ghost">Adicionar</button>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="mutua" checked style="width:20px;height:20px"> Valer nos dois sentidos</label>
+    <div id="rests"></div>
+  </div>
+  <div class="card">
+    <p class="small">O sorteio é feito no servidor. Ninguém — nem você — consegue ver quem tirou quem.</p>
+    <button id="sortear" class="red" style="font-size:18px">🍫 Sortear e gerar o link</button>
+    <div id="sortMsg"></div>
+  </div>
+</section>
+
+<section id="adm" hidden>
+  <div class="card">
+    <h2>Link para o grupo</h2>
+    <p>Mande este link no grupo do WhatsApp. Cada um toca no próprio nome, cria um PIN e vê quem tirou.</p>
+    <div class="linkbox" id="pLink"></div>
+    <div class="acts"><a class="btn red" id="waBtn" target="_blank" rel="noopener">Enviar no WhatsApp</a><button id="cpP">Copiar link</button></div>
+  </div>
+  <div class="card">
+    <h2>Quem já abriu</h2>
+    <p class="small">Você vê só se a pessoa já abriu — nunca quem ela tirou.</p>
+    <div id="status" class="loading">Carregando…</div>
+    <p style="margin-top:12px"><button class="ghost" id="refresh">Atualizar</button></p>
+  </div>
+  <div class="card">
+    <h2>Seu link de organizador</h2>
+    <p class="small">Guarde este link (mande para você mesmo). Ele abre este painel em qualquer aparelho. Não mande para o grupo.</p>
+    <div class="linkbox" id="oLink"></div>
+    <div class="acts"><button id="cpO" class="ghost">Copiar link do organizador</button><button id="novo" class="ghost">Fazer outro sorteio</button></div>
+  </div>
+</section>
+
+<section id="part" hidden>
+  <div id="pLoad" class="loading">Carregando sorteio…</div>
+  <div class="card" id="pick" hidden>
+    <h2>Quem é você?</h2>
+    <p>Toque no <b>seu</b> nome. Na primeira vez você cria um PIN de 4 números — só com ele dá para ver o resultado de novo. 🤫</p>
+    <div class="names" id="names"></div>
+  </div>
+  <div class="card" id="pinCard" hidden>
+    <h2 id="pinTitle"></h2>
+    <p id="pinHelp"></p>
+    <input id="pin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="PIN">
+    <div class="acts" style="margin-top:12px"><button class="red" id="pinGo">Revelar</button><button class="ghost" id="pinBack">Voltar</button></div>
+    <div id="pinMsg"></div>
+  </div>
+  <div id="result"></div>
+  <p style="text-align:center;margin-top:16px"><button class="ghost" id="other" hidden>Outra pessoa vai usar este celular</button></p>
+</section>
+</main>
+
+<script>
+{
+const SB='https://nkoevfcaydhdpplyxuji.supabase.co',KEY='sb_publishable_fLSflsZxZDfQe17SCW9ihg_XeVgroOm';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const base=location.href.split('#')[0];
+async function rpc(fn,args){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.message)||'Erro de conexão. Tente de novo.');
+  return j;
+}
+const msg=(el,t,ok)=>{$(el).innerHTML=`<div class="msg ${ok?'ok':'err'}">${esc(t)}</div>`};
+async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copiado!'}catch(e){btn.textContent='Selecione e copie'}setTimeout(()=>btn.textContent=label,2000)}
+
+/* ---------- CRIAR ---------- */
+function create(){
+  $('org').hidden=false;
+  const K='acOrg_v2',fields=['evNome','evValor','evData','evObs','nomes'];
+  let rests=[];
+  const o=ls.get(K);if(o){fields.forEach(f=>{if(o[f]!=null)$(f).value=o[f]});rests=o.rests||[]}
+  const save=()=>{const x={rests};fields.forEach(f=>x[f]=$(f).value);ls.set(K,x)};
+  const names=()=>[...new Set($('nomes').value.split('\n').map(s=>s.trim()).filter(Boolean))];
+  function renderNames(){
+    const n=names();
+    $('chips').innerHTML=n.length?n.map(x=>`<span class="chip">${esc(x)}</span>`).join('')+`<span class="small" style="align-self:center">${n.length} participantes</span>`:'';
+    const opts=n.map(x=>`<option>${esc(x)}</option>`).join('');$('rA').innerHTML=opts;$('rB').innerHTML=opts;if(n.length>1)$('rB').selectedIndex=1;
+    rests=rests.filter(([a,b])=>n.includes(a)&&n.includes(b));renderRests();
+  }
+  function renderRests(){$('rests').innerHTML=rests.map(([a,b],i)=>`<div class="rest"><span><b>${esc(a)}</b> não tira <b>${esc(b)}</b></span><button class="ghost" data-i="${i}">Remover</button></div>`).join('')}
+  $('rests').addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null){rests.splice(+i,1);renderRests();save()}});
+  $('addR').addEventListener('click',()=>{const a=$('rA').value,b=$('rB').value;if(!a||!b||a===b)return;const add=(x,y)=>{if(!rests.some(r=>r[0]===x&&r[1]===y))rests.push([x,y])};add(a,b);if($('mutua').checked)add(b,a);renderRests();save()});
+  $('sortear').addEventListener('click',async()=>{
+    const n=names();$('sortMsg').innerHTML='';
+    if(n.length<3)return msg('sortMsg','Coloque pelo menos 3 participantes.');
+    const b=$('sortear');b.disabled=true;b.textContent='Sorteando…';
+    try{
+      const r=await rpc('ac_create_event',{p_name:$('evNome').value,p_valor:$('evValor').value,p_data:$('evData').value,p_obs:$('evObs').value,p_names:n,p_rests:rests});
+      location.hash='org-'+r.slug+'-'+r.admin;location.reload();
+    }catch(e){msg('sortMsg',e.message)}
+    b.disabled=false;b.textContent='🍫 Sortear e gerar o link';
+  });
+  fields.forEach(f=>$(f).addEventListener('input',()=>{if(f==='nomes')renderNames();save()}));
+  renderNames();
+}
+
+/* ---------- PAINEL DO ORGANIZADOR ---------- */
+async function admin(slug,token){
+  $('adm').hidden=false;
+  $('sub').textContent='Sorteio feito! Agora é só mandar o link no grupo.';
+  const pl=base+'#'+slug,ol=base+'#org-'+slug+'-'+token;
+  $('pLink').textContent=pl;$('oLink').textContent=ol;
+  $('cpP').addEventListener('click',()=>copy($('cpP'),pl,'Copiar link'));
+  $('cpO').addEventListener('click',()=>copy($('cpO'),ol,'Copiar link do organizador'));
+  $('novo').addEventListener('click',()=>{location.hash='';location.reload()});
+  try{const ev=await rpc('ac_event',{p_slug:slug});if(ev){$('titulo').textContent=ev.name;
+    $('waBtn').href='https://wa.me/?text='+encodeURIComponent(`🍫🎄 ${ev.name}!\nO sorteio foi feito. Abra o link, toque no SEU nome, crie um PIN e descubra quem você tirou 🤫\n\n${pl}`)}}catch(e){}
+  async function load(reset){
+    try{
+      const list=await rpc('ac_admin',{p_slug:slug,p_admin:token,p_reset:reset||null});
+      const done=list.filter(p=>p.claimed).length;
+      $('status').className='';
+      $('status').innerHTML=`<p><b>${done} de ${list.length}</b> já abriram.</p>`+list.map(p=>`<div class="st"><span><b>${esc(p.name)}</b> — ${p.locked?'<span class="no">🔒 bloqueado (errou o PIN)</span>':p.claimed?'<span class="ok">✓ já abriu</span>':'<span class="no">ainda não</span>'}</span>${p.claimed||p.locked?`<button class="ghost" data-n="${esc(p.name)}">Liberar</button>`:''}</div>`).join('');
+    }catch(e){msg('status',e.message)}
+  }
+  $('status').addEventListener('click',e=>{const n=e.target.dataset.n;if(!n)return;
+    if(e.target.dataset.sure){load(n)}else{e.target.dataset.sure=1;e.target.textContent='Confirmar? (só se a pessoa esqueceu o PIN)'}});
+  $('refresh').addEventListener('click',()=>load());
+  load();
+}
+
+/* ---------- PARTICIPANTE ---------- */
+async function participant(slug){
+  $('part').hidden=false;
+  $('sub').textContent='Toque no seu nome e descubra quem você tirou!';
+  const LK='acMe-'+slug;let ev,chosen=null;
+  try{ev=await rpc('ac_event',{p_slug:slug})}catch(e){$('pLoad').textContent=e.message;return}
+  if(!ev){$('pLoad').textContent='Sorteio não encontrado. Confira o link.';return}
+  $('pLoad').hidden=true;$('titulo').textContent=ev.name;
+  const det=[['Valor máximo',ev.valor],['Data',ev.data],['Obs.',ev.obs]].filter(x=>x[1]);
+  function renderNames(){$('names').innerHTML=ev.people.map((p,i)=>`<button data-i="${i}">${esc(p.name)}${p.claimed?'<small>já abriu 🔒</small>':''}</button>`).join('')}
+  function show(name,recv){
+    $('pick').hidden=true;$('pinCard').hidden=true;$('other').hidden=false;
+    $('result').innerHTML=`<div class="reveal pop"><div>Oi, <b>${esc(name)}</b>! Você tirou:</div><div class="who">${esc(recv)}</div><div>Capricha no chocolate 🍫🎄</div>${det.length?`<dl>${det.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}</div>`;
+  }
+  function backToList(){$('pinCard').hidden=true;$('result').innerHTML='';$('other').hidden=true;$('pick').hidden=false;renderNames()}
+  $('names').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=ev.people[+b.dataset.i];chosen=p;
+    $('pinTitle').textContent='Você é '+p.name+'?';
+    $('pinHelp').textContent=p.claimed?'Digite o seu PIN para ver de novo.':'Crie um PIN de 4 números. Guarde bem: só com ele dá para ver o resultado de novo.';
+    $('pin').value='';$('pinMsg').innerHTML='';$('pick').hidden=true;$('pinCard').hidden=false;$('pin').focus()});
+  $('pinBack').addEventListener('click',backToList);
+  $('pinGo').addEventListener('click',async()=>{
+    const pin=$('pin').value.trim();if(!/^[0-9]{4,8}$/.test(pin))return msg('pinMsg','O PIN deve ter de 4 a 8 números.');
+    $('pinGo').disabled=true;
+    try{const r=await rpc('ac_reveal',{p_slug:slug,p_name:chosen.name,p_pin:pin});chosen.claimed=true;ls.set(LK,{n:chosen.name,p:pin});show(chosen.name,r.receiver)}
+    catch(e){msg('pinMsg',e.message)}
+    $('pinGo').disabled=false;
+  });
+  $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('pinGo').click()});
+  $('other').addEventListener('click',()=>{ls.set(LK,null);backToList()});
+  renderNames();
+  const me=ls.get(LK);
+  if(me){try{const r=await rpc('ac_reveal',{p_slug:slug,p_name:me.n,p_pin:me.p});show(me.n,r.receiver);return}catch(e){ls.set(LK,null)}}
+  $('pick').hidden=false;
+}
+
+const h=location.hash.slice(1);
+const m=h.match(/^org-([a-z0-9]+)-([a-f0-9]+)$/);
+if(m)admin(m[1],m[2]);else if(/^[a-z0-9]{6,}$/.test(h))participant(h);else create();
+}
+</script>
+</body>
+</html>
