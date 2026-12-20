@@ -159,6 +159,9 @@ section{padding:24px 0}
 
 <script>
 {
+const PAUSADO=true; // mude para false para reativar
+if(PAUSADO){document.querySelector('main').innerHTML='<section><div class="card" style="text-align:center"><h2>Sorteio pausado ⏸️</h2><p>O Amigo Chocolate de Natal está pausado no momento. Fale com o organizador se precisar de algo.</p><p style="font-size:40px;margin:0">🍫🎄</p></div></section>';document.getElementById('sub').textContent='Obrigado por participar!';}
+else{
 const SB='https://nkoevfcaydhdpplyxuji.supabase.co',KEY='sb_publishable_fLSflsZxZDfQe17SCW9ihg_XeVgroOm';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -268,6 +271,7 @@ addEventListener("hashchange",()=>location.reload());
 const h=location.hash.slice(1);
 const m=h.match(/^org-([a-z0-9]+)-([a-f0-9]+)$/);
 if(m)admin(m[1],m[2]);else if(/^[a-z0-9]{6,}$/.test(h))participant(h);else create();
+}
 }
 </script>
 </body>
